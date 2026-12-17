@@ -344,3 +344,26 @@ html:has(:focus-visible){scroll-behavior:auto}
 .operation-network .crm-shortcut{margin-top:10px;min-height:44px}
 .operation-network:not([data-entry="sales"]) .crm-shortcut{visibility:hidden}
 #demo-crm summary{scroll-margin-top:90px}
+
+/* Reserve the tallest state in each language without measuring on scroll. */
+.has-tour :is(.service-panels,.op-scenarios){display:grid;grid-template-columns:minmax(0,1fr)}
+.has-tour :is(.service-row,[data-op-description]){grid-area:1/1}
+.has-tour .service-row[hidden]{display:grid;visibility:hidden;pointer-events:none}
+.has-tour [data-op-description][hidden]{display:block;visibility:hidden;pointer-events:none}
+.has-tour .service-tabs{padding-inline-end:52px;min-height:52px}
+.has-tour :is(figcaption,.op-instruction){padding-inline-end:46px}
+.has-tour .tour-toggle{
+  position:absolute;top:10px;right:0;z-index:2;width:44px;height:44px;padding:3px;
+  border:none;border-radius:50%;color:var(--gv-text-secondary)
+}
+.operation-network .tour-toggle{top:20px;right:20px}
+.tour-toggle[hidden]{display:none}
+.tour-toggle svg{width:100%;height:100%;fill:currentColor}
+.tour-toggle circle{fill:none;stroke:var(--gv-accent-text);stroke-width:2;stroke-dasharray:1;transform:rotate(-90deg);transform-origin:center}
+.tour-toggle[data-state="paused"] circle{stroke:var(--gv-border-accent)}
+.tour-toggle[data-state="playing"] path:last-child,.tour-toggle[data-state="paused"] path:first-of-type{display:none}
+@media(max-width:700px){
+  .has-tour .service-tabs{gap:8px}
+  .has-tour .tour-toggle{top:6px}
+  .operation-network .tour-toggle{top:14px;right:10px}
+}

@@ -7,6 +7,7 @@
   const svg = document.querySelector('.hero-signature svg');
   const backTop = document.querySelector('.back-to-top');
   let paused = false;
+  const motionListeners = [];
   function updateMotion() {
     root.dataset.motion = paused || reduced.matches ? 'paused' : document.hidden ? 'suspended' : 'playing';
     motion.setAttribute('aria-pressed', String(paused || reduced.matches));
@@ -16,7 +17,7 @@
     motion.disabled = reduced.matches;
     if (root.dataset.motion === 'playing' && !document.querySelector('.hero').classList.contains('motion-outside')) svg?.unpauseAnimations?.();
     else svg?.pauseAnimations?.();
-
+    motionListeners.forEach(sync => sync());
   }
   motion.addEventListener('click', () => { paused = !paused; updateMotion(); });
   document.addEventListener('visibilitychange', updateMotion);
@@ -302,5 +303,74 @@
       if (['ArrowUp','ArrowLeft'].includes(event.key)) next=(index-1+entries.length)%entries.length;
       if (next !== undefined) { event.preventDefault(); entries[next].focus(); selectEntry(entries[next].dataset.entry); }
     });
+  });
+
+  // Keep the two tours independent. A manual choice is stable until explicitly resumed.
+  const slideMs = 5000;
+  function tour(zone, items, key, current, select, labels) {
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'gv-icon-btn tour-toggle';
+    toggle.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" pathLength="1"/><path d="M15 13h3v14h-3zm7 0h3v14h-3z"/><path d="M15 12v16l13-8z"/></svg>';
+    zone.prepend(toggle);
+    zone.classList.add('has-tour');
+    const circle = toggle.querySelector('circle');
+    const descriptions = zone.querySelector('.op-scenarios');
+    let visible = false;
+    let manual = false;
+    let readingLink = false;
+    let timer;
+    let ring;
+
+    function sync() {
+      const copy = root.lang === 'es' ? labels.es : window.GV_COPY[root.lang][labels.key];
+      toggle.title = copy[manual ? 1 : 0];
+      toggle.setAttribute('aria-label', toggle.title);
+      toggle.dataset.state = manual ? 'paused' : 'playing';
+      toggle.hidden = reduced.matches || paused;
+      const running = visible && !manual && !readingLink && root.dataset.motion === 'playing';
+      descriptions?.setAttribute('aria-live', running ? 'off' : 'polite');
+      if (!running) {
+        clearTimeout(timer);
+        timer = undefined;
+        ring?.cancel();
+        return;
+      }
+      if (timer !== undefined) return;
+      ring?.cancel();
+      ring = circle.animate([{strokeDashoffset:1},{strokeDashoffset:0}], slideMs);
+      timer = setTimeout(() => {
+        timer = undefined;
+        const index = items.findIndex(item => item.dataset[key] === current());
+        select(items[(index + 1) % items.length].dataset[key]);
+        sync();
+      }, slideMs);
+    }
+    function hold(event) {
+      if (toggle.contains(event.target) || manual) return;
+      manual = true;
+      sync();
+    }
+    zone.querySelectorAll('a').forEach(link => {
+      link.addEventListener('pointerenter', () => { readingLink = true; sync(); });
+      link.addEventListener('pointerleave', () => { readingLink = false; sync(); });
+    });
+    zone.addEventListener('focusin', hold);
+    zone.addEventListener('click', hold, true);
+    toggle.addEventListener('click', () => { manual = !manual; sync(); });
+    const watch = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .4;
+      sync();
+    }, {threshold:.4});
+    watch.observe(zone);
+    motionListeners.push(sync);
+    sync();
+  }
+  const explorer = document.querySelector('.service-explorer');
+  tour(explorer, tabs, 'service', () => explorer.dataset.active, selectService, {
+    key:'serviceTour', es:['Pausar recorrido de servicios','Reanudar recorrido de servicios']
+  });
+  tour(operation, entries, 'entry', () => operation.dataset.entry, selectEntry, {
+    key:'exampleTour', es:['Pausar ejemplos de automatización','Reanudar ejemplos de automatización']
   });
 })();
