@@ -1449,6 +1449,10 @@ footer a { color: var(--cyan); }
 <section id="gracias" style="display:none">
   <h2 class="section-title">Estado de tu solicitud de pago</h2>
   <p class="section-sub" id="gracias-sub">Tu pago se procesa en MercadoPago. Al confirmarse, se habilita tu acceso al material comprado.</p>
+  <div id="delivery-box" hidden>
+    <button type="button" class="btn btn-primary" id="delivery-get">Verificar pago y descargar</button>
+    <p class="gracias-note" role="status" id="delivery-note"></p>
+  </div>
   <div class="gracias-portal" id="gracias-portal" style="display:none">
     <a class="btn btn-primary" id="gracias-portal-link" target="_blank" rel="noopener" href="#">Entrar al Portal de Cliente</a>
     <p class="gracias-note">Entrá con el mismo email con el que pagaste. Ahí ves tu material en "Mi biblioteca" y lo abrís en el visor del curso.</p>
@@ -1521,7 +1525,7 @@ footer a { color: var(--cyan); }
       <a href="https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/4?limit=1" target="_blank" rel="noopener noreferrer">BCRA · vendedor minorista</a>
     </div>
     <p class="checkout-why">El precio de referencia está en dólares. Pagás en pesos argentinos por Mercado Pago. El enlace de pago vence en 15 minutos.</p>
-    <p class="checkout-why">Después de pagar, escribinos por WhatsApp o correo con la referencia de pago para coordinar el acceso.</p>
+    <p class="checkout-why">Cuando Mercado Pago confirme el pago, volvé a este navegador para descargar tu material. Tenés 7 días desde el inicio de la compra. Si necesitás ayuda, escribinos con la referencia.</p>
     <form id="checkout-form">
       <label for="checkout-name">Nombre (opcional)</label><input type="text" id="checkout-name" autocomplete="name">
       <label for="checkout-email">Correo electrónico (opcional)</label><input type="email" id="checkout-email" autocomplete="email">
@@ -2159,11 +2163,18 @@ document.getElementById('checkout-form').addEventListener('submit', async functi
         return; // el pago se completa en el modal; gracias se muestra al volver
       }
       // Sin public key: redirect a Checkout Pro hosted (init_point).
+      if (pref.deliveryProof && pref.externalReference) {
+        try {
+          localStorage.setItem('gv-access:'+pref.externalReference, JSON.stringify({
+            proof:pref.deliveryProof, until:Date.now()+7*86400000
+          }));
+        } catch(e) { /* El acceso asistido sigue disponible. */ }
+      }
       clearAbandonedCart();
       checkoutDialog.close();
       var opened = goToPayment(payTab, pref.initPoint);
       track('payment_open', { product: checkoutCtx.product, mode: opened });
-      showGracias(checkoutCtx, bump && bumpTaken ? bump : null, 'redirect');
+      showGracias(Object.assign({}, checkoutCtx, {ref:pref.externalReference}), bump && bumpTaken ? bump : null, 'redirect');
       return;
     } catch (err) {
       closePaymentTab(payTab);
@@ -2312,7 +2323,51 @@ var MP_STATUS_MSG = {
     'No pudimos verificar la compra. Antes de reintentar, revisá si el pago figura en la actividad de Mercado Pago. Si tenés dudas, escribinos.',
 };
 
+function prepareDownload(ctx) {
+  var box = document.getElementById('delivery-box');
+  if (!box) return;
+  box.hidden = true;
+  var access;
+  try {
+    var key = 'gv-access:' + ctx.ref;
+    access = JSON.parse(localStorage.getItem(key));
+    if (access && access.until < Date.now()) { localStorage.removeItem(key); return; }
+  } catch(e) { return; }
+  if (!access || !access.proof) return;
+  box.hidden = false;
+  var note = document.getElementById('delivery-note');
+  var btn = document.getElementById('delivery-get');
+  note.textContent = 'Descargá el archivo HTML en este navegador y abrilo sin conexión. Disponible durante 7 días desde la compra.';
+  btn.onclick = async function() {
+    btn.disabled = true;
+    note.textContent = 'Verificando tu compra con Mercado Pago…';
+    try {
+      var res = await fetch(MP_BRIDGE_URL + '/api/mp/download', {
+        method: 'POST', redirect:'error', cache:'no-store',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ref:ctx.ref, proof:access.proof, payment:ctx.payment})
+      });
+      if (res.status === 409) {
+        note.textContent = 'Aún no pudimos confirmar el pago. Volvé a consultar en unos minutos sin repetir la compra.';
+        return;
+      }
+      if (!res.ok || res.headers.get('content-type') !== 'application/octet-stream') throw Error();
+      var file = await res.blob();
+      var link = document.createElement('a');
+      link.href = URL.createObjectURL(file);
+      link.download = 'Academy-' + ctx.ref.split('_')[2] + '.html';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(function(){ URL.revokeObjectURL(link.href); },60000);
+      note.textContent = 'Pago confirmado. Abrí el archivo HTML de tu carpeta de descargas en el navegador.';
+    } catch(e) {
+      note.textContent = 'No pudimos entregar el archivo. Escribinos con la referencia para recuperar el acceso.';
+    } finally { btn.disabled = false; }
+  };
+}
 function showGracias(ctx, pendingBump, status) {
+  prepareDownload(ctx);
   var sec = document.getElementById('gracias');
   var sub = document.getElementById('gracias-sub');
   // El retorno del navegador es informativo. Solo el servidor puede acreditar la compra.
@@ -2463,7 +2518,7 @@ function handleMpReturn() {
   try {
     window.history.replaceState({}, document.title, window.location.pathname);
   } catch (e) { /* noop */ }
-  var ctx = { product: 'tu compra', price: '', slug: '', tier: '', ref: ref };
+  var ctx = { product: 'tu compra', price: '', slug: '', tier: '', ref: ref, payment:params.get('payment_id') || params.get('collection_id') };
   showGracias(ctx, null, mp);
 }
 handleMpReturn();
