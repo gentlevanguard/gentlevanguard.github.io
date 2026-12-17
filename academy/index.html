@@ -340,6 +340,7 @@ footer a { color: var(--cyan); }
 <body data-public-surface="academy" class="gv-app-shell" id="page-top">
 <a class="academy-skip" href="#catalogo">Saltar al catálogo</a><header class="gv-topbar academy-topbar"><div class="gv-topbar-inner"><a class="gv-brand academy-brand" href="#page-top" aria-label="GentleVanguard Academy, inicio"><img class="gv-brand-logo" src="logo.svg" width="32" height="32" alt=""><span class="gv-brand-wordmark">Gentle<span>Vanguard</span></span></a><nav id="academy-navigation" aria-label="Navegación de Academy"><a href="#catalogo">Catálogo</a><a href="#alcance">Cómo funciona</a><a href="#lead">Contacto</a></nav><div class="academy-controls"><a href="/" class="gv-btn gv-btn-ghost academy-company" aria-label="Volver a la web de GentleVanguard" title="Volver a GentleVanguard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span class="company-desktop">Volver a GentleVanguard</span><span class="company-mobile">Empresa</span></a><button id="academy-theme" type="button" class="gv-icon-btn" aria-label="Cambiar tema" title="Cambiar tema"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.8 13a9 9 0 0 1-9.8-9.8A9 9 0 1 0 20.8 13Z"/></svg></button><button id="academy-menu" class="gv-icon-btn" type="button" aria-label="Abrir menú" aria-controls="academy-navigation" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>
 <main>
+<div id="recent-orders" hidden style="padding:14px 0"><strong>Compras recientes en este navegador</strong><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px"></div></div>
 <section class="academy-hero" aria-labelledby="academy-title">
   <div class="academy-hero-copy">
     <div class="academy-label">GV Academy · San Juan, Argentina</div>
@@ -2166,7 +2167,7 @@ document.getElementById('checkout-form').addEventListener('submit', async functi
       if (pref.deliveryProof && pref.externalReference) {
         try {
           localStorage.setItem('gv-access:'+pref.externalReference, JSON.stringify({
-            proof:pref.deliveryProof, until:Date.now()+7*86400000
+            title:order.product, proof:pref.deliveryProof, until:Date.now()+7*86400000
           }));
         } catch(e) { /* El acceso asistido sigue disponible. */ }
       }
@@ -2174,6 +2175,7 @@ document.getElementById('checkout-form').addEventListener('submit', async functi
       checkoutDialog.close();
       var opened = goToPayment(payTab, pref.initPoint);
       track('payment_open', { product: checkoutCtx.product, mode: opened });
+      recentOrders();
       showGracias(Object.assign({}, checkoutCtx, {ref:pref.externalReference}), bump && bumpTaken ? bump : null, 'redirect');
       return;
     } catch (err) {
@@ -2521,6 +2523,33 @@ function handleMpReturn() {
   var ctx = { product: 'tu compra', price: '', slug: '', tier: '', ref: ref, payment:params.get('payment_id') || params.get('collection_id') };
   showGracias(ctx, null, mp);
 }
+function recentOrders() {
+  var panel = document.getElementById('recent-orders');
+  if (!panel) return;
+  var list = panel.querySelector('div');
+  list.textContent = '';
+  try {
+    Object.keys(localStorage).filter(function(k) {return k.startsWith('gv-access:gv_');}).forEach(function(key) {
+      var access;
+      try { access = JSON.parse(localStorage.getItem(key)); } catch(e) { return; }
+      if (!access || !access.proof || !(access.until > Date.now())) {
+        localStorage.removeItem(key);
+        return;
+      }
+      var ref = key.slice('gv-access:'.length);
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn-primary';
+      button.textContent = 'Consultar · ' + (access.title || ref.split('_')[2]);
+      button.onclick = function() {
+        showGracias({ref:ref, product:access.title || 'tu compra', tier:ref.split('_')[1], slug:ref.split('_')[2]},null,'success');
+      };
+      list.appendChild(button);
+    });
+  } catch(e) { /* El navegador puede bloquear el almacenamiento. */ }
+  panel.hidden = !list.childElementCount;
+}
+recentOrders();
 handleMpReturn();
 
 // Progressive catalog navigation lives in catalog.js.
