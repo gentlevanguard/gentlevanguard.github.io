@@ -6,7 +6,7 @@
   const motion = document.querySelector('.motion-toggle');
   const svg = document.querySelector('.hero-signature svg');
   const backTop = document.querySelector('.back-to-top');
-  let paused = reduced.matches;
+  let paused = false;
   function updateMotion() {
     root.dataset.motion = paused || reduced.matches ? 'paused' : document.hidden ? 'suspended' : 'playing';
     motion.setAttribute('aria-pressed', String(paused || reduced.matches));
@@ -16,7 +16,7 @@
     motion.disabled = reduced.matches;
     if (root.dataset.motion === 'playing' && !document.querySelector('.hero').classList.contains('motion-outside')) svg?.unpauseAnimations?.();
     else svg?.pauseAnimations?.();
-    if (root.dataset.motion !== 'playing') scrubReset();
+
   }
   motion.addEventListener('click', () => { paused = !paused; updateMotion(); });
   document.addEventListener('visibilitychange', updateMotion);
@@ -24,11 +24,86 @@
   window.addEventListener('gv-language', updateMotion);
   updateMotion();
 
+
+  // Cordillera. Static height field drawn once, independently of scroll and pointer events.
+  const canvas = document.querySelector('.andes canvas');
+  const ctx = canvas.getContext('2d');
+  function landscape() {
+    const light = root.dataset.theme === 'light';
+    const style = getComputedStyle(root);
+    const ink = name => style.getPropertyValue('--gv-' + name).trim();
+    const sky = ink('bg');
+    let seed = 31;
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const noise = Array.from({length: 2048}, () => random() - .5);
+    function sample(x) {
+      const i = Math.floor(x), f = x - i;
+      return noise[i & 2047] * (1 - f) + noise[(i + 1) & 2047] * f;
+    }
+    ctx.setTransform(canvas.width / 1200,0,0,canvas.height / 740,0,0);
+    ctx.clearRect(0,0,1200,740);
+    const stroke = ctx.createLinearGradient(300,380,1130,200);
+    const colors = light ? ['purple-deep','cyan-deep','purple-deep','cyan-deep'] :
+      ['purple','cyan-soft','purple-soft','cyan'];
+    colors.forEach((color,i) => stroke.addColorStop([0,.4,.76,1][i],ink(color)));
+    ctx.fillStyle = ink('text');
+    for (let i=0;i<690;i++) {
+      ctx.globalAlpha = random() * .76;
+      const x = random()*1200, y = random()*540, r = random()**4 * 1.3 + .4;
+      ctx.fillRect(x,y,r,r);
+      if (i%36 === 0) {
+        ctx.fillRect(x-4,y,9,1);
+        ctx.fillRect(x,y-4,1,9);
+      }
+    }
+    // Ridge profiles are illustrations, not geographic elevation data.
+    function ridge(points, rows, offset, intensity) {
+      const profile = [];
+      for (let x = 0, n = 1; x <= 1200; x+=2) {
+        if (x > points[n][0]) n++;
+        const [a,b] = points[n-1], [c,d] = points[n];
+        profile.push(b + (d-b) * (x-a) / (c-a));
+      }
+      for(let i=0; i<rows; i++) {
+        const depth = i/rows;
+        ctx.beginPath();
+        for(let j=0; j<profile.length; j++) {
+          const x = j*2;
+          const u = x + offset + i*(1.1 + 2.5*sample(x/180 + offset));
+          const fold = 62*sample(u/85) + 28*sample(u/32) + 13*sample(u/13) + 6*sample(u/4);
+          const y = profile[j]*(1-depth) + depth*(725 + 88*sample(u/215)) +
+            (fold + 30*sample(u/74 + depth*2))*(1-depth)**2;
+          ctx.lineTo(x,y);
+        }
+        ctx.strokeStyle = stroke;
+        ctx.globalAlpha = intensity * (.92 - .66*depth) * (i%7 ? .78 : 1);
+        ctx.lineWidth = i === 0 ? 2.2 : 1.1;
+        ctx.lineTo(1200,780);
+        ctx.lineTo(0,780);
+        ctx.closePath();
+        ctx.fillStyle = sky;
+        const alpha = ctx.globalAlpha;
+        ctx.globalAlpha = 1;
+        ctx.fill();
+        ctx.globalAlpha = alpha;
+        ctx.stroke();
+      }
+    }
+    ridge([[0,510],[390,318],[465,350],[590,245],[830,320],[1010,214],[1200,280]],58,893,.38);
+    ridge([[0,520],[330,405],[493,348],[543,305],[586,310],[684,210],[730,168],[792,228],[835,230],[970,368],[1200,282]],96,635,1);
+    ridge([[0,598],[380,448],[553,392],[705,489],[937,342],[1020,365],[1200,240]],66,82,.9);
+    ridge([[0,650],[235,542],[388,562],[584,507],[735,560],[945,495],[1200,375]],40,213,.8);
+    ctx.globalAlpha = 1;
+    canvas.parentElement.classList.add('drawn');
+  }
+  if (ctx) {
+    landscape();
+    window.addEventListener('gv-theme', landscape);
+  }
+
   const tabs = [...document.querySelectorAll('.service-tab')];
   const panels = [...document.querySelectorAll('.service-row')];
-  let active = 'software';
   function selectService(name, focus = false) {
-    active = name;
     document.querySelector('.service-explorer').dataset.active = name;
     tabs.forEach(tab => {
       const selected = tab.dataset.service === name;
@@ -39,9 +114,9 @@
     panels.forEach(panel => {
       const selected = panel.id === `panel-${name}`;
       panel.hidden = !selected;
-      if (selected && !reduced.matches) panel.animate([{opacity:.4,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}], {duration:280,easing:'cubic-bezier(0.19, 1, 0.22, 1)'});
+      if (selected && root.dataset.motion === 'playing') panel.animate([{opacity:.4,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}], {duration:280,easing:'cubic-bezier(0.19, 1, 0.22, 1)'});
     });
-    updateScrub();
+
   }
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectService(tab.dataset.service));
@@ -54,7 +129,7 @@
       if (target !== undefined) { event.preventDefault(); selectService(tabs[target].dataset.service, true); }
     });
   });
-  selectService(active);
+  selectService('software');
   const frame = document.querySelector('.service-panels');
   // Pause moving artwork outside the viewport; no RAF loop or GPU-heavy runtime.
   const observer = new IntersectionObserver(entries => {
@@ -81,8 +156,8 @@
     requestAnimationFrame(() => {
       const scrollable = root.scrollHeight - window.innerHeight;
       root.style.setProperty('--page-progress', String(scrollable > 0 ? window.scrollY / scrollable : 0));
-      backTop.hidden = window.scrollY < window.innerHeight * .45;
-      updateScrub();
+      backTop.hidden = window.innerWidth >= 1400 && window.scrollY < window.innerHeight * .45;
+
       scheduled = false;
     });
   }
@@ -148,6 +223,70 @@
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') questions.forEach(question => { question.open = false; });
   });
+  // Each project gets its own family of contours, drawn once at page load.
+  const ns = 'http://www.w3.org/2000/svg';
+  document.querySelectorAll('.work-no').forEach((label, index) => {
+    label.setAttribute('aria-hidden','true');
+    const mark = document.createElementNS(ns, 'svg');
+    mark.setAttribute('viewBox', '0 0 100 80');
+    mark.setAttribute('fill','none');
+    for (let i=0; i<14; i++) {
+      const shape = document.createElementNS(ns, 'path');
+      const paths = ['M5 20 50 2 95 20 50 38Z','M10 65Q35 4 90 15Q65 76 10 65Z',
+        'M50 7a33 33 0 1 1 -1 0Z','M3 23C45 -42 55 90 97 23'];
+      const transforms = ['translate(0 '+(i*3)+')','rotate('+(i*12)+' 50 40)',
+        'translate('+(i*3.4)+' '+(i*1.6)+') scale('+(1-i*.05)+')','translate(0 '+(i*2.6)+')'];
+      shape.setAttribute('d', paths[index]);
+      shape.setAttribute('transform', transforms[index]);
+      shape.style.stroke = 'color-mix(in srgb, var(--gv-cyan) '+(100-i*7)+'%, var(--gv-purple))';
+      mark.append(shape);
+    }
+    label.append(mark);
+  });
+
+  // Fictional CRM walkthrough: two possible next tasks, held in the DOM only.
+  const demo = document.querySelector('#demo-crm');
+  demo.querySelector('fieldset').hidden = false;
+  function revealDemo() {
+    if (location.hash !== '#demo-crm') return;
+    demo.open = true;
+    demo.querySelector('summary').focus({preventScroll:true});
+    demo.querySelector('summary').scrollIntoView({block:'start'});
+  }
+  window.addEventListener('hashchange', revealDemo);
+  document.querySelector('.crm-shortcut').addEventListener('click', revealDemo);
+  revealDemo();
+  const [call, sample, reset] = demo.querySelectorAll('button');
+  const actions = [reset, call, sample];
+  actions.forEach((button, choice) => {
+    button.addEventListener('click', () => {
+      demo.querySelectorAll('[data-outcome]').forEach(panel => {
+        panel.hidden = Number(panel.dataset.outcome) !== choice;
+      });
+      for (const action of [call, sample]) action.setAttribute('aria-pressed', String(action === button));
+      if (button === reset) call.focus({preventScroll:true});
+      reset.disabled = button === reset;
+    });
+  });
+
+  // Local-only workload calculation. Never add an estimate to a visitor's message.
+  const workload = document.querySelector('.workload');
+  const times = workload.querySelector('#times');
+  const minutes = workload.querySelector('#minutes');
+  function calculate() {
+    const total = times.valueAsNumber * minutes.valueAsNumber;
+    for (const input of [times, minutes]) {
+      input.labels[0].querySelector('b').textContent = input.value;
+    }
+    const parts = [];
+    if (total >= 60) parts.push(Math.floor(total / 60) + ' h');
+    if (total % 60) parts.push(total % 60 + ' min');
+    workload.querySelector('output').value = parts.join(' ');
+  }
+  workload.addEventListener('input', calculate);
+  calculate();
+  workload.hidden = false;
+
   const operation = document.querySelector('.operation-network');
   const entries = [...operation.querySelectorAll('[data-entry]')];
   function selectEntry(name) {
@@ -164,93 +303,4 @@
       if (next !== undefined) { event.preventDefault(); entries[next].focus(); selectEntry(entries[next].dataset.entry); }
     });
   });
-
-  // === Difuminado continuo ligado al scroll (estilo E): "lente" ===
-  // Nitido al centro, blur + desvanecido hacia los bordes, en ambos sentidos.
-  // Solo bloques de contenido: los fondos y arte de cada seccion no participan.
-  const scrubBlocksGroups = [
-    '.section-heading', '.support-line',
-    '.service-row > div',
-    '.service-aside > span, .service-aside > p',
-    '.connections-layout > div',
-    '.projects .spotlight-card', '.founder-bio',
-    '.about-grid > h2, .about-grid > div',
-    '.faq details', '.contact-offer',
-    '.contact-grid > div', '.contact-grid form'
-  ];
-  // var (no const/let): updateMotion() corre al inicio del IIFE y puede invocar
-  // scrubReset()/updateScrub() antes de este punto de asignacion.
-  var scrubBlocks = [];
-  if (!reduced.matches) {
-    scrubBlocks = scrubBlocksGroups.flatMap(sel => [...document.querySelectorAll(sel)]);
-    scrubBlocks.forEach(el => el.classList.add('gv-scrub'));
-  }
-  function scrubSet(el, o, b, t) {
-    el.style.setProperty('--sc-o', String(o));
-    el.style.setProperty('--sc-b', b.toFixed(2) + 'px');
-    el.style.setProperty('--sc-t', t.toFixed(1) + 'px');
-  }
-  function scrubReset() {
-    if (!scrubBlocks) return;
-    scrubBlocks.forEach(el => { el.style.removeProperty('--sc-o'); el.style.removeProperty('--sc-b'); el.style.removeProperty('--sc-t'); });
-  }
-  function updateScrub() {
-    if (!scrubBlocks || !scrubBlocks.length) return;
-    if (root.dataset.motion !== 'playing') { scrubReset(); return; }
-    const h = window.innerHeight, band = h * 0.14, fade = h * 0.62;
-    for (const el of scrubBlocks) {
-      const rect = el.getBoundingClientRect();
-      if (!rect.height) { scrubSet(el, 1, 0, 0); continue; }        // paneles ocultos: crisp
-      if (rect.bottom < -140) { scrubSet(el, 0.04, 10, -28); continue; }  // salio por arriba
-      if (rect.top > h + 140) { scrubSet(el, 0.04, 10, 28); continue; }   // aun no entra
-      const center = rect.top + rect.height / 2;
-      const dist = Math.abs(center - h / 2);
-      let p = dist <= band ? 1 : Math.max(0, 1 - (dist - band) / fade);
-      p = 1 - Math.pow(1 - p, 3);
-      const side = center < h / 2 ? -1 : 1;
-      scrubSet(el, 0.05 + 0.95 * p, (1 - p) * 9, side * (1 - p) * 26);
-    }
-  }
-  updateScrub();
-
-  // === Carrusel automatico (5 s): tabs de servicios y puntos de entrada del diagrama ===
-  // Mientras la seccion este a la vista y nadie la controle, avanza solo; con
-  // un click/focus el usuario toma el mando y el carrusel se detiene.
-  const isBot = Boolean(navigator.webdriver);
-  if (!reduced.matches && !isBot) {
-    const serviceOrder = ['software','automation','ai'];
-    const opOrder = ['sales','tasks','data'];
-    let svcIndex = Math.max(0, serviceOrder.indexOf(active));
-    const svcAuto = { stopped: false, visible: false };
-    const opsAuto = { stopped: false, visible: false };
-    const autoObserver = new IntersectionObserver(changes => {
-      changes.forEach(change => {
-        if (change.target.classList.contains('service-explorer')) svcAuto.visible = change.intersectionRatio >= .4;
-        else opsAuto.visible = change.intersectionRatio >= .4;
-      });
-    }, { threshold: [0, .4, .75] });
-    const svcZone = document.querySelector('.service-explorer');
-    const opZone = operation;
-    if (svcZone) autoObserver.observe(svcZone);
-    if (opZone) autoObserver.observe(opZone);
-    document.addEventListener('click', event => {
-      if (event.target.closest('.service-tab')) svcAuto.stopped = true;
-      if (event.target.closest('.op-input')) opsAuto.stopped = true;
-    }, true);
-    document.addEventListener('focusin', event => {
-      if (event.target.closest('.service-tab')) svcAuto.stopped = true;
-      if (event.target.closest('.op-input')) opsAuto.stopped = true;
-    }, true);
-    setInterval(() => {
-      if (root.dataset.motion !== 'playing') return;
-      if (!svcAuto.stopped && svcAuto.visible) {
-        svcIndex = (svcIndex + 1) % serviceOrder.length;
-        if (serviceOrder[svcIndex] !== active) selectService(serviceOrder[svcIndex]);
-      }
-      if (!opsAuto.stopped && opsAuto.visible) {
-        const next = opOrder[(opOrder.indexOf(operation.dataset.entry) + 1) % opOrder.length];
-        selectEntry(next);
-      }
-    }, 5000);
-  }
 })();

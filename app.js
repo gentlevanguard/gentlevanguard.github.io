@@ -70,6 +70,10 @@
     const params = new URLSearchParams(location.search);
     const campaign = ['utm_source','utm_campaign','utm_content'].map(key => params.get(key) || '').filter(value => /^[a-z0-9_-]{1,80}$/i.test(value)).join(' / ');
     const text = [copy().messageIntro, `${copy().messageName}: ${fields.get('name').trim()}`, fields.get('company').trim() ? `${copy().messageCompany}: ${fields.get('company').trim()}` : '', `${copy().messageInterest}: ${form.elements.interest.selectedOptions[0].textContent}`, campaign ? `${copy().messageSource}: ${campaign}` : '', '', fields.get('message').trim()].filter(line => line !== '').join('\n');
+    // Local intent signal only. The visitor still decides whether to send the draft.
+    document.dispatchEvent(new CustomEvent('gv:intent', {
+      detail: { surface: 'corporate', action: event.submitter?.value === 'email' ? 'email' : 'whatsapp' }
+    }));
     if (event.submitter?.value === 'email') {
       document.querySelector('#form-status').textContent = copy().openedEmail;
       window.location.href = `mailto:gentlevanguard@gmail.com?subject=${encodeURIComponent(copy().emailSubject)}&body=${encodeURIComponent(text)}`;
