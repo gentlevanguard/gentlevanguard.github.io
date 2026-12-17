@@ -211,6 +211,10 @@ section { padding: 60px 20px; }
 .checkout-overlay::backdrop { background: rgba(4,6,10,.72); backdrop-filter: blur(4px); }
 html:has(.checkout-overlay[open]) { overflow: hidden; }
 .checkout-modal { padding: clamp(16px, 5vw, 26px); }
+.checkout-fx { margin: 0 0 16px; font-size: 13px; line-height: 1.5; }
+.checkout-fx strong { display: block; font-size: 23px; font-variant-numeric: tabular-nums; }
+.checkout-fx a { color: inherit; text-underline-offset: 3px; }
+#checkout-go:disabled { cursor: wait; opacity: .65; }
 .checkout-modal label { display: block; font-size: 13px; margin-bottom: 5px; }
 .checkout-modal h2 { font-size: 20px; margin: 0 0 12px; }
 .checkout-product {
@@ -429,7 +433,7 @@ footer a { color: var(--cyan); }
     <div class="card-cover"><img src="covers/automatizacion-ia-toolkit.svg" alt="Portada: Toolkit de Automatización de Procesos con IA" loading="lazy" width="400" height="520" onerror="this.onerror=null;this.src='covers/_default.svg'"></div>
     <div class="card-copy"><div class="badge-row"><span class="badge badge-toolkit">TOOLKIT</span></div><h3>Toolkit de Automatización de Procesos con IA</h3><p class="card-summary">Kit completo: curso + 50 prompts + plantillas + emails + automatizaciones + casos prácticos</p><div class="meta">50 prompts · 8 plantillas · 8 emails · 6 procedimientos guiados · 4 casos</div>
     <details class="product-details"><summary>Ver contenido <span aria-hidden="true">↗</span></summary><div class="details-body"><p>Kit completo: curso + 50 prompts + plantillas + emails + automatizaciones + casos prácticos</p><p>El toolkit para automatizar tu pyme con IA: el curso 'Automatización de Procesos con IA para pymes' (8 tracks · 48 lecciones · 12h) + 50 prompts listos para usar (mapeo y diseño, construcción y paso de IA, casos de negocio, datos y seguridad, operación y escalado) + plantillas operativas (diseño de flujo en 8 puntos, suite de 10 casos, ficha de biblioteca, versiones, cuentas de servicio, tablero de métricas) + emails de comunicación (kick-off, puesta en producción, errores, capacitación) + automatizaciones de seguimiento (revisión de errores, alertas de cuota, muestreo de drift) + casos prácticos reales. Basado en las automatizaciones reales del stack de GentleVanguard (reservas y locks, barridos, alertas de gasto, onboarding de solicitudes).</p><p class="detail-meta">50 prompts · 8 plantillas · 8 emails · 6 procedimientos guiados · 4 casos</p></div></details></div>
-    <div class="card-commerce"><div class="card-price"><span>Precio del material</span><strong>USD 80</strong></div><div class="card-actions"><a class="btn btn-primary btn-interest" data-slug="automatizacion-ia-toolkit" data-interest="Toolkit de Automatización de Procesos con IA (USD 80)" href="#lead">Consultar disponibilidad ↘</a><a class="card-consult btn-interest" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Hola!%20Me%20interesa%3A%20Toolkit%20de%20Automatizaci%C3%B3n%20de%20Procesos%20con%20IA%20(USD%2080)">Consultar por WhatsApp</a></div></div>
+    <div class="card-commerce"><div class="card-price"><span>Precio del material</span><strong>USD 80</strong></div><div class="card-actions"><a class="btn btn-primary btn-checkout" data-slug="automatizacion-ia-toolkit" data-tier="toolkit" data-product="Toolkit de Automatización de Procesos con IA" data-price="USD 80" href="#lead">Comprar material <span aria-hidden="true">→</span></a><a class="card-consult btn-interest" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Hola!%20Me%20interesa%3A%20Toolkit%20de%20Automatizaci%C3%B3n%20de%20Procesos%20con%20IA%20(USD%2080)">Consultar por WhatsApp</a></div></div>
   </article>
 <article class="card spotlight-card" data-title="Alfabetización Digital — De 0 a 100 Curso completo para dominar el mundo digital desde cero: computadoras, internet, correo electrónico, seguridad digital, ofimática (documentos y hojas de cálculo), gestión de archivos y nube, y ciudadanía digital. Con analogías cotidianas, ejemplos reales y ejercicios prácticos en cada lección." data-cats="negocios-productividad infraestructura-redes-ciberseguridad">
     <div class="card-cover"><img src="covers/course-alfabetizacion-digital.svg" alt="Portada: Alfabetización Digital — De 0 a 100" loading="lazy" width="400" height="520" onerror="this.onerror=null;this.src='covers/_default.svg'"></div>
@@ -451,7 +455,7 @@ footer a { color: var(--cyan); }
     <div class="card-cover"><img src="covers/course-automatizacion-ia.svg" alt="Portada: Automatización de Procesos con IA para pymes" loading="lazy" width="400" height="520" onerror="this.onerror=null;this.src='covers/_default.svg'"></div>
     <div class="card-copy"><div class="badge-row"><span class="badge badge-micro">CURSO</span></div><h3>Automatización de Procesos con IA para pymes</h3><p class="card-summary">Curso práctico de automatización con IA para pymes: mapear procesos y elegir dónde entra la IA, cómo funcionan los flujos (disparadores, acciones…</p><div class="meta">de 0 a 100 · 12 h de contenido</div>
     <details class="product-details"><summary>Ver contenido <span aria-hidden="true">↗</span></summary><div class="details-body"><p>Curso práctico de automatización con IA para pymes: mapear procesos y elegir dónde entra la IA, cómo funcionan los flujos (disparadores, acciones, webhooks), el ecosistema de herramientas (Make, n8n, Zapier y modelos como pasos de proceso), tu primer flujo automatizado paso a paso, casos de atención, ventas y administración, datos y seguridad, escalado de un flujo a un sistema, y el caso real de las automatizaciones del stack de GentleVanguard. Sin programar: la IA te da la velocidad de un equipo operativo con el presupuesto de una persona.</p><p class="detail-meta">de 0 a 100 · 12 h de contenido</p></div></details></div>
-    <div class="card-commerce"><div class="card-price"><span>Precio del material</span><strong>USD 50</strong></div><div class="card-actions"><a class="btn btn-primary btn-interest" data-slug="automatizacion-ia" data-interest="Automatización de Procesos con IA para pymes (USD 50)" href="#lead">Consultar disponibilidad ↘</a><a class="card-consult" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Hola!%20Me%20interesa%20el%20curso%20Automatizaci%C3%B3n%20de%20Procesos%20con%20IA%20para%20pymes%20%E2%80%94%20modalidad%20curso%20solo%20(USD%2050).">Consultar curso de autoestudio</a><a class="card-consult" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Solicito%20presupuesto%20de%20acompa%C3%B1amiento%20para%20Automatizaci%C3%B3n%20de%20Procesos%20con%20IA%20para%20pymes">Consultar acompañamiento</a></div></div>
+    <div class="card-commerce"><div class="card-price"><span>Precio del material</span><strong>USD 50</strong></div><div class="card-actions"><a class="btn btn-primary btn-checkout" data-slug="automatizacion-ia" data-tier="course-base" data-product="Automatización de Procesos con IA para pymes" data-price="USD 50" href="#lead">Comprar curso <span aria-hidden="true">→</span></a><a class="card-consult" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Hola!%20Me%20interesa%20el%20curso%20Automatizaci%C3%B3n%20de%20Procesos%20con%20IA%20para%20pymes%20%E2%80%94%20modalidad%20curso%20solo%20(USD%2050).">Consultar curso de autoestudio</a><a class="card-consult" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Solicito%20presupuesto%20de%20acompa%C3%B1amiento%20para%20Automatizaci%C3%B3n%20de%20Procesos%20con%20IA%20para%20pymes">Consultar acompañamiento</a></div></div>
   </article><article class="card spotlight-card" data-title="Excel + IA Fórmulas, análisis de datos y automatización con IA Potenciá tu Excel con IA: generá fórmulas complejas, limpiá y analizá datos, creá tablas dinámicas, automatizá tareas repetitivas con macros y combiná Excel con ChatGPT y otras herramientas de IA. Con ejemplos paso a paso." data-cats="negocios-productividad ia-aplicada">
     <div class="card-cover"><img src="covers/excel-ia.svg" alt="Portada: Excel + IA" loading="lazy" width="400" height="520" onerror="this.onerror=null;this.src='covers/_default.svg'"></div>
     <div class="card-copy"><div class="badge-row"><span class="badge badge-micro">MICRO EBOOK</span></div><h3>Excel + IA</h3><p class="card-summary">Fórmulas, análisis de datos y automatización con IA</p><div class="meta">7 capítulos · extensión de impresión variable</div>
@@ -461,7 +465,7 @@ footer a { color: var(--cyan); }
     <div class="card-cover"><img src="covers/gobernanza-ia-toolkit.svg" alt="Portada: Toolkit de Gobernanza y Cumplimiento de IA" loading="lazy" width="400" height="520" onerror="this.onerror=null;this.src='covers/_default.svg'"></div>
     <div class="card-copy"><div class="badge-row"><span class="badge badge-toolkit">TOOLKIT</span></div><h3>Toolkit de Gobernanza y Cumplimiento de IA</h3><p class="card-summary">Kit completo: curso + checklists + plantillas + emails + automatizaciones + casos prácticos</p><div class="meta">50 prompts · 8 plantillas · 8 emails · 6 procedimientos guiados · 4 casos</div>
     <details class="product-details"><summary>Ver contenido <span aria-hidden="true">↗</span></summary><div class="details-body"><p>Kit completo: curso + checklists + plantillas + emails + automatizaciones + casos prácticos</p><p>El toolkit para gobernar la IA de tu empresa: el curso 'Gobernanza y Cumplimiento de IA — EU AI Act para empresas' (8 tracks · 48 lecciones · 14h) + 50 prompts de gobernanza listos para usar (inventario y clasificación, EU AI Act y riesgo, proveedores y contratos, política y capacitación, incidentes y auditoría) + plantillas operativas (política de IA en extensión variable, ficha de caso de uso, ADR, matriz RACI, evaluación de proveedores, registro de incidentes) + emails de comunicación (lanzamiento de política, zonas de datos, capacitación, incidentes) + automatizaciones de seguimiento (revisión trimestral, alertas de gasto IA, onboarding de usos) + casos prácticos reales. Caso de estudio del stack de GentleVanguard (policy-engine fail-closed, prompt-injection-guard, ADRs 0027/0028/0029, OWASP agentic top10).</p><p class="detail-meta">50 prompts · 8 plantillas · 8 emails · 6 procedimientos guiados · 4 casos</p></div></details></div>
-    <div class="card-commerce"><div class="card-price"><span>Precio del material</span><strong>USD 80</strong></div><div class="card-actions"><a class="btn btn-primary btn-interest" data-slug="gobernanza-ia-toolkit" data-interest="Toolkit de Gobernanza y Cumplimiento de IA (USD 80)" href="#lead">Consultar disponibilidad ↘</a><a class="card-consult btn-interest" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Hola!%20Me%20interesa%3A%20Toolkit%20de%20Gobernanza%20y%20Cumplimiento%20de%20IA%20(USD%2080)">Consultar por WhatsApp</a></div></div>
+    <div class="card-commerce"><div class="card-price"><span>Precio del material</span><strong>USD 80</strong></div><div class="card-actions"><a class="btn btn-primary btn-checkout" data-slug="gobernanza-ia-toolkit" data-tier="toolkit" data-product="Toolkit de Gobernanza y Cumplimiento de IA" data-price="USD 80" href="#lead">Comprar material <span aria-hidden="true">→</span></a><a class="card-consult btn-interest" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Hola!%20Me%20interesa%3A%20Toolkit%20de%20Gobernanza%20y%20Cumplimiento%20de%20IA%20(USD%2080)">Consultar por WhatsApp</a></div></div>
   </article>
 <article class="card spotlight-card" data-title="Ciberseguridad — De persona a empresa Curso integral de ciberseguridad para personas y equipos no técnicos: panorama actual, contraseñas y 2FA, phishing e ingeniería social, malware y ransomware, redes y VPN, hardening de dispositivos, respuesta a incidentes y marco legal (GDPR, ISO 27001, NIST CSF). Caso de estudio real del stack de GentleVanguard (security-orchestrator, prompt-injection-guard, OWASP agentic top10, gitleaks en CI). Sin tecnicismos: si sabés usar un mail, podés defenderte." data-cats="infraestructura-redes-ciberseguridad negocios-productividad">
     <div class="card-cover"><img src="covers/course-ciberseguridad.svg" alt="Portada: Ciberseguridad — De persona a empresa" loading="lazy" width="400" height="520" onerror="this.onerror=null;this.src='covers/_default.svg'"></div>
@@ -595,7 +599,7 @@ footer a { color: var(--cyan); }
     <div class="card-cover"><img src="covers/course-gobernanza-ia.svg" alt="Portada: Gobernanza y Cumplimiento de IA — EU AI Act para empresas" loading="lazy" width="400" height="520" onerror="this.onerror=null;this.src='covers/_default.svg'"></div>
     <div class="card-copy"><div class="badge-row"><span class="badge badge-micro">CURSO</span></div><h3>Gobernanza y Cumplimiento de IA — EU AI Act para empresas</h3><p class="card-summary">Curso integral de gobernanza de IA para empresas: por qué gobernar, EU AI Act (riesgos, obligaciones, plazos, sanciones), NIST AI RMF e ISO 42001…</p><div class="meta">intermedio · 14 h de contenido</div>
     <details class="product-details"><summary>Ver contenido <span aria-hidden="true">↗</span></summary><div class="details-body"><p>Curso integral de gobernanza de IA para empresas: por qué gobernar, EU AI Act (riesgos, obligaciones, plazos, sanciones), NIST AI RMF e ISO 42001, inventario y clasificación de sistemas de IA, riesgos operativos y guardrails, documentación y evidencia, implementación en la empresa, y caso real del stack de GentleVanguard (policy-engine fail-closed, prompt-injection-guard, ADRs 0027/0028/0029, OWASP agentic top10). Para responsables de negocio, compliance, IT y líderes que deben adoptar IA sin asumir riesgos que no entienden.</p><p class="detail-meta">intermedio · 14 h de contenido</p></div></details></div>
-    <div class="card-commerce"><div class="card-price"><span>Precio del material</span><strong>USD 50</strong></div><div class="card-actions"><a class="btn btn-primary btn-interest" data-slug="gobernanza-ia" data-interest="Gobernanza y Cumplimiento de IA — EU AI Act para empresas (USD 50)" href="#lead">Consultar disponibilidad ↘</a><a class="card-consult" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Hola!%20Me%20interesa%20el%20curso%20Gobernanza%20y%20Cumplimiento%20de%20IA%20%E2%80%94%20EU%20AI%20Act%20para%20empresas%20%E2%80%94%20modalidad%20curso%20solo%20(USD%2050).">Consultar curso de autoestudio</a><a class="card-consult" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Solicito%20presupuesto%20de%20acompa%C3%B1amiento%20para%20Gobernanza%20y%20Cumplimiento%20de%20IA%20%E2%80%94%20EU%20AI%20Act%20para%20empresas">Consultar acompañamiento</a></div></div>
+    <div class="card-commerce"><div class="card-price"><span>Precio del material</span><strong>USD 50</strong></div><div class="card-actions"><a class="btn btn-primary btn-checkout" data-slug="gobernanza-ia" data-tier="course-base" data-product="Gobernanza y Cumplimiento de IA — EU AI Act para empresas" data-price="USD 50" href="#lead">Comprar curso <span aria-hidden="true">→</span></a><a class="card-consult" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Hola!%20Me%20interesa%20el%20curso%20Gobernanza%20y%20Cumplimiento%20de%20IA%20%E2%80%94%20EU%20AI%20Act%20para%20empresas%20%E2%80%94%20modalidad%20curso%20solo%20(USD%2050).">Consultar curso de autoestudio</a><a class="card-consult" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Solicito%20presupuesto%20de%20acompa%C3%B1amiento%20para%20Gobernanza%20y%20Cumplimiento%20de%20IA%20%E2%80%94%20EU%20AI%20Act%20para%20empresas">Consultar acompañamiento</a></div></div>
   </article><article class="card spotlight-card" data-title="IA para RRHH Reclutá, desarrollá y retené talento con IA Manual para profesionales de Recursos Humanos: redacción de descripciones de puesto, screening de CVs, entrevistas, onboarding, evaluación de desempeño, clima laboral y desarrollo de talento. Con prompts, plantillas y automatizaciones listas." data-cats="negocios-productividad ia-aplicada">
     <div class="card-cover"><img src="covers/ia-rrhh.svg" alt="Portada: IA para RRHH" loading="lazy" width="400" height="520" onerror="this.onerror=null;this.src='covers/_default.svg'"></div>
     <div class="card-copy"><div class="badge-row"><span class="badge badge-micro">MICRO EBOOK</span></div><h3>IA para RRHH</h3><p class="card-summary">Reclutá, desarrollá y retené talento con IA</p><div class="meta">7 capítulos · extensión de impresión variable</div>
@@ -905,7 +909,7 @@ footer a { color: var(--cyan); }
     <div class="card-cover"><img src="covers/course-automatizacion-ia.svg" alt="Portada: Automatización de Procesos con IA para pymes" loading="lazy" width="400" height="520" onerror="this.onerror=null;this.src='covers/_default.svg'"></div>
     <div class="card-copy"><div class="badge-row"><span class="badge badge-micro">CURSO</span></div><h3>Automatización de Procesos con IA para pymes</h3><p class="card-summary">Curso práctico de automatización con IA para pymes: mapear procesos y elegir dónde entra la IA, cómo funcionan los flujos (disparadores, acciones…</p><div class="meta">de 0 a 100 · 12 h de contenido</div>
     <details class="product-details"><summary>Ver contenido <span aria-hidden="true">↗</span></summary><div class="details-body"><p>Curso práctico de automatización con IA para pymes: mapear procesos y elegir dónde entra la IA, cómo funcionan los flujos (disparadores, acciones, webhooks), el ecosistema de herramientas (Make, n8n, Zapier y modelos como pasos de proceso), tu primer flujo automatizado paso a paso, casos de atención, ventas y administración, datos y seguridad, escalado de un flujo a un sistema, y el caso real de las automatizaciones del stack de GentleVanguard. Sin programar: la IA te da la velocidad de un equipo operativo con el presupuesto de una persona.</p><p class="detail-meta">de 0 a 100 · 12 h de contenido</p></div></details></div>
-    <div class="card-commerce"><div class="card-price"><span>Precio del material</span><strong>USD 50</strong></div><div class="card-actions"><a class="btn btn-primary btn-interest" data-slug="automatizacion-ia" data-interest="Automatización de Procesos con IA para pymes (USD 50)" href="#lead">Consultar disponibilidad ↘</a><a class="card-consult" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Hola!%20Me%20interesa%20el%20curso%20Automatizaci%C3%B3n%20de%20Procesos%20con%20IA%20para%20pymes%20%E2%80%94%20modalidad%20curso%20solo%20(USD%2050).">Consultar curso de autoestudio</a><a class="card-consult" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Solicito%20presupuesto%20de%20acompa%C3%B1amiento%20para%20Automatizaci%C3%B3n%20de%20Procesos%20con%20IA%20para%20pymes">Consultar acompañamiento</a></div></div>
+    <div class="card-commerce"><div class="card-price"><span>Precio del material</span><strong>USD 50</strong></div><div class="card-actions"><a class="btn btn-primary btn-checkout" data-slug="automatizacion-ia" data-tier="course-base" data-product="Automatización de Procesos con IA para pymes" data-price="USD 50" href="#lead">Comprar curso <span aria-hidden="true">→</span></a><a class="card-consult" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Hola!%20Me%20interesa%20el%20curso%20Automatizaci%C3%B3n%20de%20Procesos%20con%20IA%20para%20pymes%20%E2%80%94%20modalidad%20curso%20solo%20(USD%2050).">Consultar curso de autoestudio</a><a class="card-consult" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Solicito%20presupuesto%20de%20acompa%C3%B1amiento%20para%20Automatizaci%C3%B3n%20de%20Procesos%20con%20IA%20para%20pymes">Consultar acompañamiento</a></div></div>
   </article>
 <article class="card spotlight-card" data-title="Ciberseguridad — De persona a empresa Curso integral de ciberseguridad para personas y equipos no técnicos: panorama actual, contraseñas y 2FA, phishing e ingeniería social, malware y ransomware, redes y VPN, hardening de dispositivos, respuesta a incidentes y marco legal (GDPR, ISO 27001, NIST CSF). Caso de estudio real del stack de GentleVanguard (security-orchestrator, prompt-injection-guard, OWASP agentic top10, gitleaks en CI). Sin tecnicismos: si sabés usar un mail, podés defenderte." data-cats="infraestructura-redes-ciberseguridad negocios-productividad">
     <div class="card-cover"><img src="covers/course-ciberseguridad.svg" alt="Portada: Ciberseguridad — De persona a empresa" loading="lazy" width="400" height="520" onerror="this.onerror=null;this.src='covers/_default.svg'"></div>
@@ -959,7 +963,7 @@ footer a { color: var(--cyan); }
     <div class="card-cover"><img src="covers/course-gobernanza-ia.svg" alt="Portada: Gobernanza y Cumplimiento de IA — EU AI Act para empresas" loading="lazy" width="400" height="520" onerror="this.onerror=null;this.src='covers/_default.svg'"></div>
     <div class="card-copy"><div class="badge-row"><span class="badge badge-micro">CURSO</span></div><h3>Gobernanza y Cumplimiento de IA — EU AI Act para empresas</h3><p class="card-summary">Curso integral de gobernanza de IA para empresas: por qué gobernar, EU AI Act (riesgos, obligaciones, plazos, sanciones), NIST AI RMF e ISO 42001…</p><div class="meta">intermedio · 14 h de contenido</div>
     <details class="product-details"><summary>Ver contenido <span aria-hidden="true">↗</span></summary><div class="details-body"><p>Curso integral de gobernanza de IA para empresas: por qué gobernar, EU AI Act (riesgos, obligaciones, plazos, sanciones), NIST AI RMF e ISO 42001, inventario y clasificación de sistemas de IA, riesgos operativos y guardrails, documentación y evidencia, implementación en la empresa, y caso real del stack de GentleVanguard (policy-engine fail-closed, prompt-injection-guard, ADRs 0027/0028/0029, OWASP agentic top10). Para responsables de negocio, compliance, IT y líderes que deben adoptar IA sin asumir riesgos que no entienden.</p><p class="detail-meta">intermedio · 14 h de contenido</p></div></details></div>
-    <div class="card-commerce"><div class="card-price"><span>Precio del material</span><strong>USD 50</strong></div><div class="card-actions"><a class="btn btn-primary btn-interest" data-slug="gobernanza-ia" data-interest="Gobernanza y Cumplimiento de IA — EU AI Act para empresas (USD 50)" href="#lead">Consultar disponibilidad ↘</a><a class="card-consult" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Hola!%20Me%20interesa%20el%20curso%20Gobernanza%20y%20Cumplimiento%20de%20IA%20%E2%80%94%20EU%20AI%20Act%20para%20empresas%20%E2%80%94%20modalidad%20curso%20solo%20(USD%2050).">Consultar curso de autoestudio</a><a class="card-consult" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Solicito%20presupuesto%20de%20acompa%C3%B1amiento%20para%20Gobernanza%20y%20Cumplimiento%20de%20IA%20%E2%80%94%20EU%20AI%20Act%20para%20empresas">Consultar acompañamiento</a></div></div>
+    <div class="card-commerce"><div class="card-price"><span>Precio del material</span><strong>USD 50</strong></div><div class="card-actions"><a class="btn btn-primary btn-checkout" data-slug="gobernanza-ia" data-tier="course-base" data-product="Gobernanza y Cumplimiento de IA — EU AI Act para empresas" data-price="USD 50" href="#lead">Comprar curso <span aria-hidden="true">→</span></a><a class="card-consult" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Hola!%20Me%20interesa%20el%20curso%20Gobernanza%20y%20Cumplimiento%20de%20IA%20%E2%80%94%20EU%20AI%20Act%20para%20empresas%20%E2%80%94%20modalidad%20curso%20solo%20(USD%2050).">Consultar curso de autoestudio</a><a class="card-consult" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Solicito%20presupuesto%20de%20acompa%C3%B1amiento%20para%20Gobernanza%20y%20Cumplimiento%20de%20IA%20%E2%80%94%20EU%20AI%20Act%20para%20empresas">Consultar acompañamiento</a></div></div>
   </article>
 <article class="card spotlight-card" data-title="IA — Nivel 3 (Avanzado e Investigación) Curso de frontera: MLOps para LLMs en producción, fine-tuning a escala (LoRA/QLoRA/DPO/RLHF), multimodalidad generativa (imagen/video/audio/voz), voice agents en tiempo real, safety y alignment (Constitutional AI, jailbreaking, red teaming), knowledge graphs y GraphRAG a escala, AI governance (EU AI Act, ISO 42001), y AI research de frontera (papers SOTA, OpenAI o1, agentic research)." data-cats="software-programacion ia-aplicada">
     <div class="card-cover"><img src="covers/course-ia-avanzado.svg" alt="Portada: IA — Nivel 3 (Avanzado e Investigación)" loading="lazy" width="400" height="520" onerror="this.onerror=null;this.src='covers/_default.svg'"></div>
@@ -1289,7 +1293,7 @@ footer a { color: var(--cyan); }
     <div class="card-cover"><img src="covers/automatizacion-ia-toolkit.svg" alt="Portada: Toolkit de Automatización de Procesos con IA" loading="lazy" width="400" height="520" onerror="this.onerror=null;this.src='covers/_default.svg'"></div>
     <div class="card-copy"><div class="badge-row"><span class="badge badge-toolkit">TOOLKIT</span></div><h3>Toolkit de Automatización de Procesos con IA</h3><p class="card-summary">Kit completo: curso + 50 prompts + plantillas + emails + automatizaciones + casos prácticos</p><div class="meta">50 prompts · 8 plantillas · 8 emails · 6 procedimientos guiados · 4 casos</div>
     <details class="product-details"><summary>Ver contenido <span aria-hidden="true">↗</span></summary><div class="details-body"><p>Kit completo: curso + 50 prompts + plantillas + emails + automatizaciones + casos prácticos</p><p>El toolkit para automatizar tu pyme con IA: el curso 'Automatización de Procesos con IA para pymes' (8 tracks · 48 lecciones · 12h) + 50 prompts listos para usar (mapeo y diseño, construcción y paso de IA, casos de negocio, datos y seguridad, operación y escalado) + plantillas operativas (diseño de flujo en 8 puntos, suite de 10 casos, ficha de biblioteca, versiones, cuentas de servicio, tablero de métricas) + emails de comunicación (kick-off, puesta en producción, errores, capacitación) + automatizaciones de seguimiento (revisión de errores, alertas de cuota, muestreo de drift) + casos prácticos reales. Basado en las automatizaciones reales del stack de GentleVanguard (reservas y locks, barridos, alertas de gasto, onboarding de solicitudes).</p><p class="detail-meta">50 prompts · 8 plantillas · 8 emails · 6 procedimientos guiados · 4 casos</p></div></details></div>
-    <div class="card-commerce"><div class="card-price"><span>Precio del material</span><strong>USD 80</strong></div><div class="card-actions"><a class="btn btn-primary btn-interest" data-slug="automatizacion-ia-toolkit" data-interest="Toolkit de Automatización de Procesos con IA (USD 80)" href="#lead">Consultar disponibilidad ↘</a><a class="card-consult btn-interest" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Hola!%20Me%20interesa%3A%20Toolkit%20de%20Automatizaci%C3%B3n%20de%20Procesos%20con%20IA%20(USD%2080)">Consultar por WhatsApp</a></div></div>
+    <div class="card-commerce"><div class="card-price"><span>Precio del material</span><strong>USD 80</strong></div><div class="card-actions"><a class="btn btn-primary btn-checkout" data-slug="automatizacion-ia-toolkit" data-tier="toolkit" data-product="Toolkit de Automatización de Procesos con IA" data-price="USD 80" href="#lead">Comprar material <span aria-hidden="true">→</span></a><a class="card-consult btn-interest" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Hola!%20Me%20interesa%3A%20Toolkit%20de%20Automatizaci%C3%B3n%20de%20Procesos%20con%20IA%20(USD%2080)">Consultar por WhatsApp</a></div></div>
   </article>
 <article class="card spotlight-card" data-title="Toolkit de Ciberseguridad Kit completo: curso + manual + checklists + plantillas + emails + scripts + casos prácticos El toolkit definitivo de ciberseguridad: el curso 'Ciberseguridad — De persona a empresa' (8 tracks · 48 lecciones · 12h) + el 'Manual Práctico de Ciberseguridad' (120 págs premium) + checklists de auditoría (persona, PyME, Windows, macOS, Linux, mobile) + plantillas de respuesta a incidentes (ransomware, phishing, breach) + emails de comunicación a usuarios y reguladores + scripts de hardening (Windows, macOS, Linux, browser) + casos prácticos reales por industria. Aplicable desde el primer día: descargás, ejecutás, mejorás." data-cats="infraestructura-redes-ciberseguridad negocios-productividad">
     <div class="card-cover"><img src="covers/ciberseguridad-toolkit.svg" alt="Portada: Toolkit de Ciberseguridad" loading="lazy" width="400" height="520" onerror="this.onerror=null;this.src='covers/_default.svg'"></div>
@@ -1301,7 +1305,7 @@ footer a { color: var(--cyan); }
     <div class="card-cover"><img src="covers/gobernanza-ia-toolkit.svg" alt="Portada: Toolkit de Gobernanza y Cumplimiento de IA" loading="lazy" width="400" height="520" onerror="this.onerror=null;this.src='covers/_default.svg'"></div>
     <div class="card-copy"><div class="badge-row"><span class="badge badge-toolkit">TOOLKIT</span></div><h3>Toolkit de Gobernanza y Cumplimiento de IA</h3><p class="card-summary">Kit completo: curso + checklists + plantillas + emails + automatizaciones + casos prácticos</p><div class="meta">50 prompts · 8 plantillas · 8 emails · 6 procedimientos guiados · 4 casos</div>
     <details class="product-details"><summary>Ver contenido <span aria-hidden="true">↗</span></summary><div class="details-body"><p>Kit completo: curso + checklists + plantillas + emails + automatizaciones + casos prácticos</p><p>El toolkit para gobernar la IA de tu empresa: el curso 'Gobernanza y Cumplimiento de IA — EU AI Act para empresas' (8 tracks · 48 lecciones · 14h) + 50 prompts de gobernanza listos para usar (inventario y clasificación, EU AI Act y riesgo, proveedores y contratos, política y capacitación, incidentes y auditoría) + plantillas operativas (política de IA en extensión variable, ficha de caso de uso, ADR, matriz RACI, evaluación de proveedores, registro de incidentes) + emails de comunicación (lanzamiento de política, zonas de datos, capacitación, incidentes) + automatizaciones de seguimiento (revisión trimestral, alertas de gasto IA, onboarding de usos) + casos prácticos reales. Caso de estudio del stack de GentleVanguard (policy-engine fail-closed, prompt-injection-guard, ADRs 0027/0028/0029, OWASP agentic top10).</p><p class="detail-meta">50 prompts · 8 plantillas · 8 emails · 6 procedimientos guiados · 4 casos</p></div></details></div>
-    <div class="card-commerce"><div class="card-price"><span>Precio del material</span><strong>USD 80</strong></div><div class="card-actions"><a class="btn btn-primary btn-interest" data-slug="gobernanza-ia-toolkit" data-interest="Toolkit de Gobernanza y Cumplimiento de IA (USD 80)" href="#lead">Consultar disponibilidad ↘</a><a class="card-consult btn-interest" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Hola!%20Me%20interesa%3A%20Toolkit%20de%20Gobernanza%20y%20Cumplimiento%20de%20IA%20(USD%2080)">Consultar por WhatsApp</a></div></div>
+    <div class="card-commerce"><div class="card-price"><span>Precio del material</span><strong>USD 80</strong></div><div class="card-actions"><a class="btn btn-primary btn-checkout" data-slug="gobernanza-ia-toolkit" data-tier="toolkit" data-product="Toolkit de Gobernanza y Cumplimiento de IA" data-price="USD 80" href="#lead">Comprar material <span aria-hidden="true">→</span></a><a class="card-consult btn-interest" target="_blank" rel="noopener" href="https://wa.me/542645452221?text=Hola!%20Me%20interesa%3A%20Toolkit%20de%20Gobernanza%20y%20Cumplimiento%20de%20IA%20(USD%2080)">Consultar por WhatsApp</a></div></div>
   </article>
 <article class="card spotlight-card" data-title="IA para Administración Pro Kit premium: curso + manual + 51 prompts + plantillas + emails + automatizaciones + casos prácticos El toolkit premium para administrativos: el curso de fundamentos de IA, el Manual Práctico de IA para Administración (extensión variable), 51 prompts avanzados, plantillas de gestión y reporting, emails de comunicación financiera, automatizaciones de control y casos prácticos." data-cats="negocios-productividad ia-aplicada">
     <div class="card-cover"><img src="covers/ia-administracion-pro.svg" alt="Portada: IA para Administración Pro" loading="lazy" width="400" height="520" onerror="this.onerror=null;this.src='covers/_default.svg'"></div>
@@ -1511,7 +1515,12 @@ footer a { color: var(--cyan); }
       <span class="checkout-product-name" id="checkout-product"></span>
       <span class="checkout-product-price" id="checkout-price"></span>
     </div>
-    <p class="checkout-why">Revisá el material y el importe. Vas a completar el pago en Mercado Pago.</p>
+    <div class="checkout-fx" id="checkout-fx" role="status" aria-live="polite" aria-atomic="true" hidden>
+      <span id="checkout-fx-label"></span><strong id="checkout-ars"></strong>
+      <span id="checkout-rate"></span>
+      <a href="https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/4?limit=1" target="_blank" rel="noopener noreferrer">BCRA · vendedor minorista</a>
+    </div>
+    <p class="checkout-why">El precio de referencia está en dólares. Pagás en pesos argentinos por Mercado Pago. El enlace de pago vence en 15 minutos.</p>
     <p class="checkout-why">Después de pagar, escribinos por WhatsApp o correo con la referencia de pago para coordinar el acceso.</p>
     <form id="checkout-form">
       <label for="checkout-name">Nombre (opcional)</label><input type="text" id="checkout-name" autocomplete="name">
@@ -1835,10 +1844,10 @@ function normalizeSlugForRef(slug) {
 // { preferenceId, initPoint } o lanza error.
 // El 4to parámetro (slug) es el slug del producto (data-slug del botón). Sin
 // él la venta llega al CRM y al Portal como "producto por asignar".
-async function bridgePreference(tier, title, priceLabel, slug) {
+async function bridgePreference(tier, title, priceLabel, slug, quote) {
   var health = await fetch(MP_BRIDGE_URL + '/api/mp/health', { cache: 'no-store' });
   var status = await health.json();
-  if (!health.ok || status.catalogRevision !== "440e334308fb1ba8") {
+  if (!health.ok || status.catalogRevision !== "03ce24a93830eb91") {
     throw new Error('El checkout debe sincronizar su catálogo. Consultanos para confirmar importe y moneda.');
   }
   var res = await fetch(MP_BRIDGE_URL + '/api/mp/preference', {
@@ -1849,6 +1858,9 @@ async function bridgePreference(tier, title, priceLabel, slug) {
       tier: tier || 'producto',
       title: title,
       unitPrice: parsePriceUSD(priceLabel),
+      currency: 'USD',
+      catalogRevision: status.catalogRevision,
+      quote: quote,
       backUrl: location.origin + '/academy/',
       // Formato v2: gv_<tier>_<slug>_<epochMs>_<rand>.
       //
@@ -1870,8 +1882,13 @@ async function bridgePreference(tier, title, priceLabel, slug) {
     }),
   });
   var pref = await res.json();
+  if (res.status === 409) return { refresh: true };
   if (!res.ok || !pref.ok || !pref.preferenceId) {
     throw new Error((pref && pref.error) || 'bridge HTTP ' + res.status);
+  }
+  if (quote && (!pref.quote || pref.quote.ars !== quote.ars || pref.quote.date !== quote.date ||
+      pref.quote.rate !== quote.rate || pref.catalogRevision !== status.catalogRevision)) {
+    throw new Error('Importe sin confirmar');
   }
   return pref;
 }
@@ -1972,6 +1989,46 @@ function savedContactPrefill() {
 
 var checkoutCtx = null;
 var checkoutDialog = document.getElementById('checkout-overlay');
+var inPesos = true;
+async function requestQuote(order, changed) {
+  var box = document.getElementById('checkout-fx');
+  var label = document.getElementById('checkout-fx-label');
+  var total = document.getElementById('checkout-ars');
+  var rate = document.getElementById('checkout-rate');
+  var button = document.getElementById('checkout-go');
+  var format = new Intl.NumberFormat('es-AR', {minimumFractionDigits:2, maximumFractionDigits:2});
+  order.quote = null;
+  box.hidden = false;
+  total.textContent = rate.textContent = '';
+  label.textContent = 'Consultando la cotización del BCRA… ';
+  button.disabled = true;
+  button.textContent = 'Calculando total…';
+  try {
+    var params = new URLSearchParams({ tier: order.tier, slug: order.slug });
+    var response = await fetch(MP_BRIDGE_URL + '/api/mp/quote?' + params, {
+      cache:'no-store', signal: AbortSignal.timeout(8500)
+    });
+    var data = await response.json();
+    var q = data.quote;
+    if (order !== checkoutCtx || !checkoutDialog.open) return;
+    if (!response.ok || data.catalogRevision !== "03ce24a93830eb91" ||
+        data.key !== order.tier + ':' + order.slug || !q || q.usd !== parsePriceUSD(order.price) ||
+        !(q.rate > 0 && q.ars > 0) || Math.round(q.usd * Math.round(q.rate * 100)) / 100 !== q.ars) {
+      throw new Error('Cotización sin confirmar');
+    }
+    label.textContent = changed ? 'Cambió la cotización. Revisá el nuevo total.' : 'Total a pagar en pesos argentinos';
+    total.textContent = 'ARS ' + format.format(q.ars);
+    rate.textContent = 'USD 1 = ARS ' + format.format(q.rate) + ' · ' + q.date.split('-').reverse().join('/') + ' · ';
+    order.quote = q;
+    button.textContent = 'Continuar al pago →';
+    button.disabled = false;
+  } catch (err) {
+    if (order !== checkoutCtx || !checkoutDialog.open) return;
+    label.textContent = 'No pudimos confirmar el total en pesos. Podés volver a intentar o consultarnos. ';
+    button.textContent = 'Volver a cotizar';
+    button.disabled = false;
+  }
+}
 function findCheckout(tier, slug, price) {
   return Array.from(document.querySelectorAll('.product-section .btn-checkout')).find(function (button) {
     return button.dataset.tier === tier && button.dataset.slug === slug && button.dataset.price === price;
@@ -2011,6 +2068,7 @@ function openCheckout() {
   document.getElementById('checkout-go').disabled = false;
   document.getElementById('checkout-go').textContent = 'Continuar al pago →';
   checkoutDialog.showModal();
+  if (inPesos) requestQuote(checkoutCtx, false);
   checkoutDialog.scrollTop = 0;
   track('checkout_start', { product: checkoutCtx.product, price: checkoutCtx.price, tier: checkoutCtx.tier });
   saveAbandonedCart(checkoutCtx);
@@ -2067,6 +2125,8 @@ checkoutDialog.addEventListener('click', function(e) {
 document.getElementById('checkout-form').addEventListener('submit', async function(e) {
   e.preventDefault();
   if (!checkoutCtx) return;
+  if (document.getElementById('checkout-go').disabled) return;
+  if (inPesos && !checkoutCtx.quote) return requestQuote(checkoutCtx, false);
   var name = document.getElementById('checkout-name').value.trim();
   var email = document.getElementById('checkout-email').value.trim();
   if (name && email && LOCAL_CRM_ENABLED) postLead({ name: name, email: email, audience: 'personas', interest: checkoutCtx.product + ' ' + checkoutCtx.price, origin: 'checkout', ts: Date.now() });
@@ -2087,8 +2147,9 @@ document.getElementById('checkout-form').addEventListener('submit', async functi
     var order = checkoutCtx;
     var payTab = openPaymentTab();
     try {
-      var pref = await bridgePreference(checkoutCtx.tier, checkoutCtx.product, checkoutCtx.price, checkoutCtx.slug);
+      var pref = await bridgePreference(order.tier, order.product, order.price, order.slug, order.quote);
       if (order !== checkoutCtx || !checkoutDialog.open) { closePaymentTab(payTab); return; }
+      if (pref.refresh) { closePaymentTab(payTab); return requestQuote(order, true); }
       track('payment_bridge', { product: checkoutCtx.product, tier: checkoutCtx.tier, preferenceId: pref.preferenceId });
       if (MP_PUBLIC_KEY) {
         closePaymentTab(payTab);
